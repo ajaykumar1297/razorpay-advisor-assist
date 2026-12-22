@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Razorpay Advisor Assist – Live Call Coach</title>
+<meta name="claude:search" content="A live agent-assist dashboard for Razorpay call-centre advisors, similar to Balto, Cresta or Observe.AI. It auto-detects Kannada, Hindi, Telugu, Tamil or English, shows an English transcript, merchant mood, talk ratio, a next-best-action coach, red/yellow/green pop-up alerts for dead air, interruptions, missing empathy, hold and mute, and an end-of-call scorecard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#061230;--bg2:#0b1d48;--card:#0f2556;--line:#223f80;--tx:#eaf1ff;--mut:#8fa6d6;--blue:#3395ff;--g:#22c55e;--y:#f5b82e;--r:#f0453d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1100px 500px at 85% -10%,#18397a,transparent),var(--bg);color:var(--tx);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line);background:rgba(6,18,48,.9)}
+.brand{display:flex;align-items:center;gap:12px}#logo{height:34px;max-width:170px;display:none;cursor:pointer}
+#wm{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;letter-spacing:-.5px;cursor:pointer}#wm i{font-style:normal;color:var(--blue)}
+.mk{width:22px;height:26px;background:var(--blue);transform:skewX(-14deg);border-radius:3px;box-shadow:inset -8px 0 0 #0b4fa8}
+.ttl{border-left:1px solid var(--line);padding-left:12px}.ttl b{font-size:15px}.ttl span{display:block;color:var(--mut);font-size:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.chip{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600}
+button{cursor:pointer}button:hover{border-color:var(--blue)}button.p{background:var(--blue);border-color:var(--blue);color:#04122e}button.d{background:#3a1520;border-color:var(--r)}
+.chip{font-weight:500;font-size:13px;display:inline-flex;gap:6px;align-items:center}.chip b{color:#9fd0ff}
+.dot{width:9px;height:9px;border-radius:50%;background:#4a5f94}.live .dot{background:var(--r);animation:pu 1.2s infinite}@keyframes pu{50%{opacity:.3}}
+#hero{margin:16px 22px 0;padding:16px 20px;border-radius:16px;border:1px solid var(--line);border-left:8px solid var(--blue);background:linear-gradient(90deg,#10306e,var(--bg2));transition:.2s}
+#hero small{letter-spacing:1.5px;font-weight:700;color:var(--mut);font-size:11px}#hero b{display:block;font-size:24px;margin:2px 0}#hero div{font-size:16px;color:#cfe0ff}
+#hero.yellow{border-left-color:var(--y);background:linear-gradient(90deg,#5a4510,var(--bg2))}#hero.red{border-left-color:var(--r);background:linear-gradient(90deg,#6a1a26,var(--bg2));animation:glow 1s infinite}#hero.green{border-left-color:var(--g);background:linear-gradient(90deg,#0f4a2e,var(--bg2))}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(240,69,61,.5)}}
+main{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;padding:16px 22px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}
+.col{display:grid;gap:16px;align-content:start}
+#tr{display:grid;gap:8px;max-height:480px;overflow:auto}
+.m{padding:9px 12px;border-radius:12px;max-width:92%}.m.mer{background:#13306f;border:1px solid var(--line);justify-self:start}.m.adv{background:#0e3b44;border:1px solid #1e6a76;justify-self:end}
+.m small{display:block;color:var(--mut);font-size:11px}.en{color:#9fd0ff;font-style:italic}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px;font-weight:700}.tag.red{background:var(--r)}.tag.yellow{background:var(--y);color:#222}.tag.green{background:var(--g);color:#052}
+.mood{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--r),var(--y),var(--g));position:relative;margin:10px 0 4px}.mood i{position:absolute;top:-5px;width:6px;height:20px;border-radius:3px;background:#fff;left:50%;transition:left .4s}
+.big{font-size:20px;font-weight:700}
+.tk{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#1b3270;margin:8px 0 4px}.tk i{display:block;transition:width .3s}
+.row{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.tl{position:relative;height:34px;margin:6px 0 10px}.tl:before{content:"";position:absolute;left:0;right:0;top:16px;height:3px;background:#1f3b78;border-radius:2px}
+.tl i{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--bg)}
+.c-red{background:var(--r)}.c-yellow{background:var(--y)}.c-green{background:var(--g)}
+.ev{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0}.ev i{width:9px;height:9px;border-radius:50%;flex:none}.ev span{color:var(--mut)}
+#pop{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);right:16px;z-index:50;display:grid;gap:10px;width:min(380px,calc(100% - 32px))}
+.pp{padding:14px 16px;border-radius:12px;border:2px solid;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;animation:in .25s}.pp b{display:block;font-size:16px;margin-bottom:3px}@keyframes in{from{transform:translateX(30px);opacity:0}}
+.pp.red{background:#4a111d;border-color:var(--r)}.pp.yellow{background:#4a3a0c;border-color:var(--y)}.pp.green{background:#0f3322;border-color:var(--g)}
+#sum{position:fixed;inset:0;background:rgba(3,8,24,.8);display:none;place-items:center;z-index:60;padding:16px}#sum .card{width:min(520px,100%);background:var(--bg2)}
+.sb{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;margin:8px 0;font-size:13px}.sb div{height:9px;background:#1b3270;border-radius:6px;overflow:hidden}.sb i{display:block;height:100%}
+#hero{padding:0;border:0;background:none;border-radius:0;display:grid;grid-template-columns:1fr 1.3fr;gap:14px;transition:none}@media(max-width:800px){#hero{grid-template-columns:1fr}}
+.hp{padding:16px 20px;border-radius:16px;border:1px solid var(--line);border-left:8px solid var(--blue);background:linear-gradient(90deg,#10306e,var(--bg2));transition:.2s}#hm{border-left-color:#2dd4bf}
+#ha.yellow{border-left-color:var(--y);background:linear-gradient(90deg,#5a4510,var(--bg2))}#ha.red{border-left-color:var(--r);background:linear-gradient(90deg,#6a1a26,var(--bg2));animation:glow 1s infinite}#ha.green{border-left-color:var(--g);background:linear-gradient(90deg,#0f4a2e,var(--bg2))}
+#fat{display:none;margin:12px 22px 0;padding:12px 18px;border-radius:12px;background:var(--r);color:#fff;font-weight:800;font-size:17px;animation:glow 1s infinite}
+footer{text-align:right;padding:6px 22px 22px;color:var(--mut);font-size:13px}footer b{color:var(--tx)}.note{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img id="logo" alt="Razorpay"><div id="wm" title="Click to upload the official Razorpay logo"><span class="mk"></span><span>Razor<i>pay</i></span></div>
+ <div class="ttl"><b>Advisor Assist</b><span>Live call coach · listen-only, never touches the call</span></div></div>
+ <div class="ctl">
+  <span id="st" class="chip"><span class="dot"></span><span id="stx">Idle</span></span>
+  <span class="chip">🌐 <span id="lg">Language: auto-detect</span></span>
+  <span class="chip" id="sr">Speech: off</span><button id="trn">🌐 Enable English translation</button><span class="chip">⏱ <b id="ct">00:00</b></span><span class="chip">Score <b id="q">100</b> · −20 per miss</span>
+  <button class="p" id="go">▶ Start live capture</button><button id="demo">Run demo call</button><button class="d" id="stop" style="display:none">■ End call</button>
+ </div>
+</header>
+<input type="file" id="lf" accept="image/*" hidden>
+<div id="fat"></div>
+<div id="hero"><div class="hp" id="hm"><small>🗣 MERCHANT · <span id="hlang">detecting…</span></small><b id="hmb" style="font-size:17px">Listening for the merchant…</b><div id="hms">Issue, mood and language appear here.</div></div><div class="hp" id="ha"><small id="hl">🎧 ADVISOR · WHAT TO DO NOW</small><b id="hb">Ready when you are</b><div id="hs">Start live capture or run the demo call.</div></div></div>
+<div id="pop"></div>
+<main>
+ <div class="col"><div class="card"><h2>Live transcript · translated to English</h2><div id="tr"><div class="note">Merchant speech in Kannada, Hindi, Telugu or Tamil appears here with its English meaning.</div></div></div></div>
+ <div class="col">
+  <div class="card"><h2>Merchant mood</h2><div class="big" id="md">😐 Neutral</div><div class="mood"><i id="mk"></i></div><div class="row"><span>Frustrated</span><span>Happy</span></div></div>
+  <div class="card"><h2>Talk ratio</h2><div class="row"><span>🗣 Merchant voice <b id="vmx">quiet</b></span><span>🎧 Advisor voice <b id="vax">quiet</b></span></div><div class="tk"><i id="ta" style="background:#2dd4bf;width:50%"></i><i id="tm" style="background:var(--blue);width:50%"></i></div><div class="row"><span>Advisor <b id="pa">0%</b></span><span>Merchant <b id="pm">0%</b></span></div><div class="note" style="margin-top:6px">Aim for the merchant to speak 55–65%.</div>
+   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="hold">⏸ Hold pressed</button><button id="mute">🔇 Mute pressed</button><span class="note" id="hts"></span></div></div>
+  <div class="card"><h2>Call moments</h2><div class="tl" id="tl"></div><div id="evs"><div class="note">Misses and wins show up here with the time.</div></div></div>
+ </div>
+</main>
+<footer>Created by <b>Ajay Kumar</b></footer>
+<div id="sum"><div class="card"><h2>Call scorecard</h2><div class="big" id="so" style="font-size:42px"></div><div id="sbs"></div><h2 style="margin-top:14px">Focus next call</h2><div id="sf"></div><button class="p" style="margin-top:14px" onclick="$('sum').style.display='none'">Close</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const LANGS={en:{n:'English',rc:'en-IN',say:'I’m sorry for the trouble, I understand how stressful this is.'},
+kn:{n:'Kannada',rc:'kn-IN',say:'ತೊಂದರೆಯಾದದ್ದಕ್ಕೆ ಕ್ಷಮಿಸಿ, ನಿಮ್ಮ ಸಮಸ್ಯೆ ನನಗೆ ಅರ್ಥವಾಗುತ್ತದೆ.',m:'Sorry for the trouble, I understand your problem.'},
+hi:{n:'Hindi',rc:'hi-IN',say:'असुविधा के लिए खेद है, मैं आपकी परेशानी समझता हूँ।',m:'Sorry for the inconvenience, I understand your trouble.'},
+te:{n:'Telugu',rc:'te-IN',say:'ఇబ్బందికి క్షమించండి, మీ సమస్య నాకు అర్థమైంది.',m:'Sorry for the trouble, I understand your problem.'},
+ta:{n:'Tamil',rc:'ta-IN',say:'சிரமத்திற்கு மன்னிக்கவும், உங்கள் பிரச்சினை எனக்குப் புரிகிறது.',m:'Sorry for the trouble, I understand your problem.'}};
+const CATS={emp:'Empathy',list:'Listening',pace:'Pace & dead air',hold:'Hold / mute',lang:'Sentences'};
+const FIX={emp:'Acknowledge the merchant’s problem before asking for details.',list:'Let the merchant finish, then respond.',pace:'Never stay silent; say you are checking.',hold:'Ask permission, keep holds short, thank after release.',lang:'Use full polite sentences, avoid “ok ok”.'};
+const EMP=/(sorry|apolog|understand|inconvenien|खेद|माफ़|समझ|क्षमा|ಕ್ಷಮಿ|ಅರ್ಥ|క్షమ|అర్థ|மன்னி|புரி)/i,GREET=/(thank you for calling|good (morning|afternoon|evening)|hello|namaste|my name)/i,CLOSE=/(anything else|any other|have a (good|great|nice))/i,FILL=/(\bok ok\b|\bokay okay\b|\bhmm+\b|\bumm+\b|\bya ya\b)/i;
+const NEG=/(not arrived|trouble|problem|delay|angry|worst|waiting|stuck|still|complain|failed|not received|not come)/i,POS=/(thank|great|good|resolved|happy|ok,)/i;
+let T0=0,tm=null,sim=null,demoOn=false,ctx=null,streams=[],rec=null,an={},cur='en',detected=false,mood=50,needEmp=false,ev=[],pen={},hero={until:0},lastM=0,silentSince=null,deadFlag=false,ovSince=null,ovFlag=false,holdAt=null,muteAt=null,hWarn=0,hRed=0,mRed=0,holdLimit=60,demoTO=[],mMs=0,aMs=0,lastSec=-1,greeted=false;
+const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function detect(t){return/[\u0C80-\u0CFF]/.test(t)?'kn':/[\u0C00-\u0C7F]/.test(t)?'te':/[\u0B80-\u0BFF]/.test(t)?'ta':/[\u0900-\u097F]/.test(t)?'hi':'en'}
+function impacts(){return ev.filter(e=>e.c!='green').length}
+function quality(){return Math.max(0,100-20*impacts())}
+function mpanel(x){const is=/settlement/i.test(x)?'Settlement issue':/refund/i.test(x)?'Refund issue':/(payment|transaction)/i.test(x)&&/fail/i.test(x)?'Payment failure':/kyc|document/i.test(x)?'KYC / documents':/money|amount|arrive/i.test(x)?'Payout / amount query':'General query';$('hlang').textContent=LANGS[cur].n+' (auto)';$('hmb').textContent='“'+x+'”';$('hms').textContent='Issue: '+is+' · Mood: '+$('md').textContent}
+function drawHero(c,l,b,s){$('ha').className='hp '+c;$('hl').textContent='🎧 ADVISOR · '+l;$('hb').textContent=b;$('hs').textContent=s}
+function popup(c,t,s){const p=$('pop'),d=document.createElement('div');d.className='pp '+c;d.innerHTML=`<b>${c=='green'?'✔ ':c=='red'?'⛔ MISSED: ':'⚠ IMPROVE: '}${t}</b><div>${s?'👉 '+s:''}</div>`;d.onclick=()=>d.remove();p.prepend(d);while(p.children.length>3)p.lastChild.remove();setTimeout(()=>d.remove(),c=='red'?12000:c=='yellow'?8000:3000)}
+function tip(c,cat,title,say){ev.push({t:(Date.now()-T0)/1000,c,title});if(c!='green')pen[cat]=(pen[cat]||0)+20;hero={until:Date.now()+7000,c,l:c=='red'?'MISSED – FIX NOW':c=='yellow'?'IMPROVE':'WELL DONE',b:title,s:say||''};popup(c,c!='green'?title+' (−20)':title,say);renderEv();if(c!='green'&&impacts()==4)popup('red','FATAL CALL','4 impacts. Recover: apologise, resolve clearly, close politely.')}
+function renderEv(){const tot=Math.max(60,(Date.now()-T0)/1000);$('tl').innerHTML=ev.map(e=>`<i class="c-${e.c}" style="left:${e.t/tot*100}%" title="${e.title}"></i>`).join('');$('evs').innerHTML=ev.slice(-5).reverse().map(e=>`<div class="ev"><i class="c-${e.c}"></i>${e.title}<span>${fmt(e.t)}</span></div>`).join('')||'<div class="note">Misses and wins show up here with the time.</div>';const n=impacts(),f=n>3;$('q').textContent=f?'FATAL':quality();$('q').style.color=f?'var(--r)':quality()>=60?'var(--g)':'var(--y)';$('fat').style.display=f?'block':'none';$('fat').textContent='☠ FATAL CALL – '+n+' impacts (score '+quality()+'). Recover now: apologise, resolve clearly, close politely.'}
+function line(who,txt,en,lang,tag){const t=$('tr');if(t.querySelector('.note'))t.innerHTML='';const d=document.createElement('div');d.className='m '+who;d.innerHTML=`<small>${who=='mer'?'Merchant'+(lang?' · '+lang:''):'Advisor'}${tag?`<span class="tag ${tag[0]}">${tag[1]}</span>`:''}</small><div>${txt}</div>${en?`<div class="en">EN: ${en}</div>`:''}`;t.append(d);t.scrollTop=t.scrollHeight}
+function setMood(){$('mk').style.left=mood+'%';$('md').textContent=mood>=65?'😊 Calm':mood>=40?'😐 Neutral':mood>=20?'😟 Frustrated':'😠 Very upset'}
+function merchant(text,en,kk){const k=kk||detect(text);if(k!=cur||!detected){cur=k;detected=true;$('lg').innerHTML='Detected: <b>'+LANGS[k].n+'</b> (auto)';if(rec){rec.lang=LANGS[k].rc;try{rec.stop()}catch(e){}}}
+ const x=en||text,neg=NEG.test(x);mood=Math.max(5,Math.min(95,mood+(neg?-28:POS.test(x)?20:0)));setMood();mpanel(x);if(neg)needEmp=true;line('mer',text,k=='en'?'':en,LANGS[k].n,neg?['red','Upset']:null)}
+window.onMerchantText=merchant;
+function advisor(t){let tag=null;
+ if(GREET.test(t)&&!greeted){greeted=true;tip('green','lang','Warm greeting','')}
+ if(EMP.test(t)){needEmp=false;tip('green','emp','Empathy shown','Keep the same warm tone.');tag=['green','Empathy']}
+ else if(needEmp){needEmp=false;tag=['red','No empathy'];tip('red','emp','Empathy missed','Say now: “'+LANGS[cur].say+'”'+(LANGS[cur].m?' ('+LANGS[cur].m+')':''))}
+ if(FILL.test(t)||t.trim().split(/\s+/).length<3){tag=tag||['yellow','Filler'];tip('yellow','lang','Sentence too short / filler','Try: “Sure, could you please share your Merchant ID?”')}
+ if(CLOSE.test(t))tip('green','lang','Polite closing','');line('adv',t,'','',tag)}
+function tick(m,a){const th=.02,mA=m>th,aA=a>th,now=Date.now(),lim=+5*1000;
+ $('vmx').textContent=mA?'● speaking':'quiet';$('vax').textContent=aA?'● speaking':'quiet';if(mA){lastM=now;mMs+=100}if(aA)aMs+=100;const tt=mMs+aMs||1;$('pa').textContent=Math.round(aMs/tt*100)+'%';$('pm').textContent=Math.round(mMs/tt*100)+'%';$('ta').style.width=aMs/tt*100+'%';$('tm').style.width=mMs/tt*100+'%';
+ $('ct').textContent=fmt((now-T0)/1000);if(Math.floor((now-T0)/1000)!=lastSec){lastSec=Math.floor((now-T0)/1000);renderEv()}
+ if(!mA&&!aA&&!holdAt&&!muteAt){if(!silentSince)silentSince=now;if(!deadFlag&&now-silentSince>lim){deadFlag=true;tip('red','pace','Dead air','Say: “Please give me a moment, I’m checking this for you.”')}}else{if(mA||aA)deadFlag=false;silentSince=null}
+ if(mA&&aA){if(!ovSince)ovSince=now;if(!ovFlag&&now-ovSince>1000){ovFlag=true;tip('red','list','Interrupted the merchant','Stop, then say: “Please go on, I’m listening.”')}}else{ovSince=null;ovFlag=false}
+ if(holdAt){const s=(now-holdAt)/1000;$('hts').textContent='On hold '+Math.floor(s)+'s';if(s>holdLimit&&!hRed){hRed=1;tip('red','hold','Hold too long – release now','Say: “Thank you for waiting, sorry for the delay.”')}else if(s>holdLimit*.7&&!hWarn){hWarn=1;popup('yellow','Hold running long','Return to the merchant soon.')}}
+ if(muteAt&&now-muteAt>10000&&!mRed){mRed=1;tip('red','hold','Mute not released','Unmute in Ameyo and speak.')}
+ if(now<hero.until)drawHero(hero.c,hero.l,hero.b,hero.s);
+ else if(mA)drawHero('','LISTENING','Let the merchant finish','Don’t interrupt. Note the issue.');
+ else if(!aA&&now-lastM<4000)drawHero(mood<55?'yellow':'','YOUR TURN',mood<55?'Acknowledge first':'Respond clearly',mood<55?'Say: “'+LANGS[cur].say+'”':'Confirm the issue and ask for the Merchant ID politely.');
+ else if(silentSince&&now-silentSince>lim*.6)drawHero('red','SILENCE','Speak now','Tell the merchant what you are checking.');
+ else if(holdAt)drawHero('','ON HOLD','Return soon','Thank the merchant for waiting.');
+ else drawHero('green','ALL GOOD','Keep a warm, clear tone','Use full, polite sentences.');
+}
+function lvl(k){if(!an[k])return 0;const b=new Uint8Array(an[k].fftSize);an[k].getByteTimeDomainData(b);let s=0;for(const v of b){const x=(v-128)/128;s+=x*x}return Math.sqrt(s/b.length)}
+$('hold').onclick=()=>{const now=Date.now();if(!tm)return;if(!holdAt){holdAt=now;hWarn=hRed=0;$('hold').textContent='▶ Release hold';popup('yellow','Hold started','Did you ask the merchant’s permission first?')}else{const s=(now-holdAt)/1000;holdAt=null;$('hts').textContent='';$('hold').textContent='⏸ Hold pressed';if(s<=holdLimit)tip('green','hold','Hold released on time','Say: “Thank you for holding.”');else{hero={until:now+7000,c:'yellow',l:'IMPROVE',b:'Thank the merchant for waiting',s:'Say: “Thank you for holding, sorry for the wait.”'}}}};
+$('mute').onclick=()=>{if(!tm)return;if(!muteAt){muteAt=Date.now();mRed=0;$('mute').textContent='🔊 Unmute'}else{muteAt=null;$('mute').textContent='🔇 Mute pressed'}};
+function begin(){T0=Date.now();ev=[];pen={};mood=50;needEmp=false;detected=false;cur='en';greeted=false;mMs=aMs=0;silentSince=null;deadFlag=false;holdAt=muteAt=null;hWarn=hRed=mRed=0;lastM=0;lastSec=-1;
+ $('tr').innerHTML='';$('pop').innerHTML='';$('hmb').textContent='Listening for the merchant…';$('hms').textContent='Issue, mood and language appear here.';$('hlang').textContent='detecting…';$('lg').textContent='Language: auto-detect';setMood();renderEv();$('st').className='chip live';$('stx').textContent='Listening';$('go').style.display=$('demo').style.display='none';$('stop').style.display='';
+ tm=setInterval(()=>{let m,a;if(demoOn){m=sim.m;a=sim.a}else{m=lvl('m');a=lvl('a')}tick(m,a)},100)}
+function summary(){const q=quality(),n=impacts();$('so').innerHTML=(n>3?'☠ FATAL · ':'')+q+'<span style="font-size:16px;color:var(--mut)"> / 100 · '+n+' impact'+(n==1?'':'s')+'</span>';
+ $('sbs').innerHTML=Object.keys(CATS).map(k=>{const v=Math.max(0,100-(pen[k]||0)),c=v>=75?'g':v>=45?'y':'r';return `<div class="sb"><span>${CATS[k]}</span><div><i style="width:${v}%;background:var(--${c})"></i></div><b>${v}</b></div>`}).join('');
+ const w=Object.keys(CATS).filter(k=>(pen[k]||0)>0).sort((a,b)=>pen[b]-pen[a]).slice(0,3);
+ $('sf').innerHTML=w.length?w.map(k=>`<div class="ev"><i class="c-red"></i><b>${CATS[k]}:</b>&nbsp;${FIX[k]}</div>`).join(''):'<div class="note">Excellent call. Keep it up!</div>';$('sum').style.display='grid'}
+function end(show){const was=!!tm;clearInterval(tm);tm=null;demoTO.forEach(clearTimeout);demoTO=[];demoOn=false;holdLimit=60;streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];an={};const r=rec;rec=null;try{r&&r.stop()}catch(e){}rl.splice(0).forEach(x=>{try{x.abort()}catch(e){}});clearTimeout(pt);pend=[];if(ctx){ctx.close();ctx=null}
+ $('st').className='chip';$('stx').textContent='Idle';$('go').style.display=$('demo').style.display='';$('stop').style.display='none';$('hold').textContent='⏸ Hold pressed';$('mute').textContent='🔇 Mute pressed';drawHero('','CALL ENDED','Review your scorecard','Start the next call when ready.');if(show&&was)summary()}
+$('stop').onclick=()=>end(true);
+const TR={};let pend=[],pt=null,rl=[];
+function srStatus(t,c){const e=$('sr');e.textContent='Speech: '+t;e.style.borderColor=c||''}
+async function getTr(k){if(k=='en')return null;if(TR[k])return TR[k];if(!('Translator' in self))return null;try{TR[k]=await Translator.create({sourceLanguage:k,targetLanguage:'en'});return TR[k]}catch(e){return null}}
+$('trn').onclick=async()=>{$('trn').textContent='Downloading…';for(const k of['hi','kn','te','ta'])await getTr(k);$('trn').textContent=Object.keys(TR).length?'✔ Translation ready ('+Object.keys(TR).join(', ')+')':'Translation not supported in this browser'};
+function scriptOk(k,t){return k=='en'?/^[\x00-\x7F\s]+$/.test(t):detect(t)==k}
+function pick(){const c=pend.sort((a,b)=>b.s-a.s)[0];pend=[];pt=null;if(c&&c.s>=.25)send(c)}
+async function send(c){let en=null;if(c.k!='en'){const tr=await getTr(c.k);if(tr)try{en=await tr.translate(c.t)}catch(e){}}merchant(c.t,en||(c.k=='en'?c.t:null),c.k)}
+function startSpeech(disp,mic,SR){
+ if(!SR){srStatus('not supported – use Chrome','var(--r)');return}
+ const sup='processLocally' in SR.prototype,mt=disp.getAudioTracks()[0],ma=mic.getAudioTracks()[0];
+ if(!sup)srStatus('merchant voice-to-text needs Chrome 139 or newer – please update Chrome','var(--r)');
+ else{['kn','hi','te','ta','en'].forEach(k=>{try{const r=new SR();r.continuous=true;r.interimResults=false;r.lang=LANGS[k].rc;
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const a=e.results[i][0],t=a.transcript.trim();if(!t)continue;pend.push({k,t,s:(a.confidence||.5)+(scriptOk(k,t)?.5:0)});clearTimeout(pt);pt=setTimeout(pick,1300)}};
+  r.onerror=e=>{if(e.error!='no-speech'&&e.error!='aborted')srStatus(k+' error: '+e.error,'var(--r)')};
+  r.onend=()=>{if(rl.includes(r))setTimeout(()=>{try{r.start(mt.clone())}catch(x){}},300)};
+  r.start(mt.clone());rl.push(r)}catch(x){srStatus('error: '+x.message,'var(--r)')}});srStatus('listening to merchant (Kannada, Hindi, Telugu, Tamil, English)','var(--g)')}
+ rec=new SR();rec.continuous=true;rec.lang=LANGS[cur].rc;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)advisor(e.results[i][0].transcript)};
+ rec.onend=()=>{if(rec)setTimeout(()=>{try{rec.lang=LANGS[cur].rc;sup?rec.start(ma.clone()):rec.start()}catch(x){}},200)};
+ try{sup?rec.start(ma.clone()):rec.start()}catch(x){}}
+$('go').onclick=async()=>{try{
+ const disp=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+ if(!disp.getAudioTracks().length){disp.getTracks().forEach(t=>t.stop());alert('No audio shared. Choose the Ameyo Chrome TAB and tick “Also share tab audio”.');return}
+ const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});streams=[disp,mic];
+ ctx=new AudioContext();[['m',disp],['a',mic]].forEach(([k,s])=>{const n=ctx.createAnalyser();n.fftSize=1024;ctx.createMediaStreamSource(new MediaStream(s.getAudioTracks())).connect(n);an[k]=n});
+ disp.getVideoTracks()[0].onended=()=>end(true);begin();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ startSpeech(disp,mic,SR);
+ 
+}catch(e){alert('Capture cancelled or blocked: '+e.message)}};
+$('demo').onclick=()=>{demoOn=true;sim={m:0,a:0};holdLimit=8;begin();
+ const S=(t,f)=>demoTO.push(setTimeout(f,t*1000)),V=(t,m,a)=>S(t,()=>{sim.m=m;sim.a=a});
+ V(0,0,.1);S(.2,()=>advisor('Hello, thank you for calling Razorpay support, my name is Ajay. How may I help you?'));V(4,0,0);
+ V(4.5,.12,0);S(4.6,()=>merchant('ನನ್ನ ಸೆಟಲ್‌ಮೆಂಟ್ ಎರಡು ದಿನದಿಂದ ಬಂದಿಲ್ಲ, ತುಂಬಾ ತೊಂದರೆ ಆಗಿದೆ.','My settlement has not arrived for two days, this is causing a lot of trouble.'));
+ V(7,.12,.1);V(10,0,.1);S(10,()=>advisor('Ok ok, give MID.'));V(11.5,0,0);
+ S(19,()=>$('hold').click());S(29,()=>$('hold').click());
+ V(29.5,0,.12);S(29.7,()=>advisor('Thank you for holding. I am really sorry for the inconvenience, I understand how stressful this must be.'));V(34,0,0);
+ V(35,.1,0);S(35.1,()=>merchant('ಸರಿ, ಧನ್ಯವಾದಗಳು. ಯಾವಾಗ ಹಣ ಬರುತ್ತದೆ?','Okay, thank you. When will the money arrive?'));
+ V(38,0,.1);S(38.2,()=>advisor('Your settlement will be credited within two hours. Is there anything else I can help you with? Have a great day.'));V(42,0,0);S(44,()=>end(true))};
+$('wm').onclick=$('logo').onclick=()=>$('lf').click();
+$('lf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('logo').src=r.result;$('logo').style.display='block';$('wm').style.display='none'};r.readAsDataURL(f)};
+setMood();
+</script>
+</body>
+</html>
